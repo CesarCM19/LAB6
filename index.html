@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tareas / Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <main class="app">
+
+    <header class="app__header">
+      <div class="header__eyebrow">Sistema de tareas</div>
+      <h1 class="header__title">TAREAS</h1>
+      <div class="header__stats">
+        <div class="stat-card stat-card--pending">
+          <span id="pending-count" class="stat-card__value">0</span>
+          <span class="stat-card__label">Pendientes</span>
+        </div>
+        <div class="stat-card stat-card--total">
+          <span id="total-count" class="stat-card__value">0</span>
+          <span class="stat-card__label">Total</span>
+        </div>
+        <div class="stat-card stat-card--done">
+          <span id="done-count" class="stat-card__value">0</span>
+          <span class="stat-card__label">Completadas</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="app__input-section">
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="Nueva tarea..."
+          maxlength="120"
+          autocomplete="off"
+        />
+        <button id="add-btn" class="add-btn" aria-label="Agregar tarea">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <line x1="10" y1="2" x2="10" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="2" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="app__list-section">
+      <ul id="task-list" class="task-list" aria-label="Lista de tareas"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-state__icon">◎</div>
+        <p>Sin tareas por hacer.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
